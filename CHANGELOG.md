@@ -1,5 +1,17 @@
 # Change Log
 
+* 0.6.xx -- 2026-04-21
+  - Add `entry-tags` and `entry-html` — given an assets fn and entry name,
+    return the full set of `<link>` / `<script>` / `<link rel="modulepreload">`
+    tags (as hiccup or HTML string) for a Vite manifest entry, walking the
+    imports graph recursively
+  - `::assets` now attaches `::dev-server?` and `::manifest` metadata on the
+    returned fn so `entry-tags` can reach the manifest without re-reading it
+  - `entry-tags`: in dev-server mode, a `.css` entry now emits both a
+    `<link rel="stylesheet">` (avoids FOUC) and a `<script type="module">`
+    (keeps the file in Vite's HMR module graph). Previously only the script
+    was emitted, which caused a flash of unstyled content on first paint.
+
 * 0.6.48 -- 2026-03-23
 
   **BREAKING CHANGES:**

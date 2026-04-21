@@ -143,12 +143,22 @@
 
    Returns nil if entry-name is not found in the manifest.
 
-   In dev-server mode, only emits a <script type=\"module\"> tag pointing to the
-   Vite dev server (which handles CSS injection and HMR)."
+   In dev-server mode, emits a <script type=\"module\"> tag pointing to the
+   Vite dev server (which handles CSS injection and HMR). For a .css entry it
+   additionally emits a <link rel=\"stylesheet\"> to avoid FOUC — see the
+   inline comment below."
   [assets-fn entry-name]
   (if (::dev-server? (meta assets-fn))
-    ;; Dev server mode: just the script tag
-    (list [:script {:type "module" :src (assets-fn entry-name)}])
+    ;; Dev server mode.
+    ;; For a .css entry emit BOTH a <link rel="stylesheet"> and a
+    ;; <script type="module">. The link avoids FOUC (the stylesheet applies
+    ;; as soon as it loads); the script keeps the file in Vite's HMR module
+    ;; graph so edits hot-patch. The CSS loads twice on first paint — dev-
+    ;; only, harmless.
+    (if (str/ends-with? entry-name ".css")
+      (list [:link   {:rel  "stylesheet" :href (assets-fn entry-name)}]
+            [:script {:type "module"     :src  (assets-fn entry-name)}])
+      (list [:script {:type "module" :src (assets-fn entry-name)}]))
     ;; Build mode: full tag generation from manifest
     (let [manifest  ((::manifest (meta assets-fn)))
           entry     (get manifest entry-name)]
