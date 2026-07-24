@@ -1,5 +1,18 @@
 # Change Log
 
+* 0.6.55 -- 2026-07-23
+  - Fix the CI deploy so snapshots and releases no longer race on Clojars: the
+    Java 17/21 test matrix no longer each deploy the same snapshot, deploys run
+    once after lint, format, and both test jobs pass, and a shared concurrency
+    group serializes the snapshot and release deploys across workflows
+  - Fix `build/jar` to include the POM's license and SCM metadata (Clojars
+    rejects a POM without a license) and to honor the `:snapshot` version
+  - Pin GitHub Actions to commit SHAs
+  - Bump org.clojure/clojure 1.12.4 -> 1.12.5
+  - Bump babashka/fs 0.5.30 -> 0.5.34
+  - Bump com.cnuernber/charred 1.038 -> 1.041
+  - Bump org.clojure/tools.logging 1.3.0 -> 1.3.1
+
 * 0.6.52 -- 2026-04-21
   - Add `entry-tags` and `entry-html` — given an assets fn and entry name,
     return the full set of `<link>` / `<script>` / `<link rel="modulepreload">`
