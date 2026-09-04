@@ -1,5 +1,8 @@
 # Change Log
 
+* 0.6.59 -- 2026-09-04
+ - Add --no-audit --no-fund --prefer-offline to the npm install command for faster start times
+
 * 0.6.55 -- 2026-07-23
   - Fix the CI deploy so snapshots and releases no longer race on Clojars: the
     Java 17/21 test matrix no longer each deploy the same snapshot, deploys run
